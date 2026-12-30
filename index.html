@@ -24,8 +24,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .b{min-height:58px;border-radius:14px;font:700 19px/1.15 'Alegreya Sans',system-ui,sans-serif;padding:10px 18px;width:100%;position:relative;overflow:hidden;background:var(--p2);color:var(--c);transition:transform .12s}
 .b:active{transform:scale(.98)}.b.pri{background:var(--c);color:var(--k)}.b.dan{background:var(--r);color:var(--k)}.b.gho{background:none;color:var(--m);min-height:46px}
 .b:disabled{opacity:.4;cursor:default}
-.b[data-hold]::before{content:'';position:absolute;inset:0;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .15s}
-.b[data-hold].on::before{transform:scaleX(1);transition:transform .7s linear}.b span{position:relative}
+.b span{position:relative}
 .b small{display:block;font-weight:500;font-size:14px;opacity:.75}
 .i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}.i svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.i:disabled{opacity:.25}
 .scene{position:absolute;inset:0;width:100%;height:100%}.st{animation:tw 4s infinite}@keyframes tw{50%{opacity:.2}}.eyes{animation:bl 6s infinite}@keyframes bl{0%,92%,100%{opacity:1}95%{opacity:0}}
@@ -62,11 +61,10 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
 .clock{font:800 88px/.9 var(--f);text-align:center;margin:8px 0;font-variant-numeric:tabular-nums}.clock.z{color:var(--r)}.tms{display:flex;gap:10px;justify-content:center;margin-bottom:8px}.tms .b{width:auto;min-height:48px;font-size:17px}
 .liv{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.liv div{padding:9px 0;border-bottom:1px solid var(--p2);font-weight:700;line-height:1.15;overflow-wrap:anywhere}.liv .x{color:var(--m);font-weight:500;text-decoration:line-through}.liv small{display:block;font-weight:500;font-size:14px;color:var(--m)}
 .bar{margin-bottom:14px}.bar div{display:flex;justify-content:space-between;font-weight:700}.bar i{display:block;height:14px;border-radius:7px;background:var(--y);margin-top:4px;transform-origin:left;animation:gr .7s both}@keyframes gr{from{transform:scaleX(0)}}
-.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center;margin-top:18px}.pad button{height:64px;border-radius:16px;background:var(--p2);font:700 28px/1 var(--f)}.dots{display:flex;gap:14px;justify-content:center;margin-top:16px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--c)}.dots .f{background:var(--c)}.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .set{padding:14px 0;border-bottom:1px solid var(--p2)}.set .ln{display:flex;align-items:center;gap:12px;justify-content:space-between}.set .seg{margin-top:10px}.set b{display:block;line-height:1.2}.set small{color:var(--m);font-size:15px;line-height:1.3;display:block}
-.win{color:var(--y);font-weight:800}select{width:100%;height:52px;border-radius:12px;background:var(--p2);color:var(--c);border:0;font:700 17px 'Alegreya Sans',system-ui;padding:0 12px}
+.win{color:var(--y);font-weight:800}summary{min-height:48px;display:flex;align-items:center;font-weight:800;color:var(--y);cursor:pointer}summary::after{content:'+';margin-left:auto;font-size:24px}[open]>summary::after{content:'–'}select{width:100%;height:52px;border-radius:12px;background:var(--p2);color:var(--c);border:0;font:700 17px 'Alegreya Sans',system-ui;padding:0 12px}
 @media(max-width:350px){.grid{grid-template-columns:1fr 1fr}}
-@media(max-height:620px){.lead{font-size:17px}.big{font-size:44px}.pad button{height:52px}}
+@media(max-height:620px){.lead{font-size:17px}.big{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style></head><body><main id="app"></main><script>(() => {
   // src/roles.js
@@ -108,7 +106,7 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
   var ROLES = [
     R("aldeao", "Aldeão", "aldeoes", "passivo", 1, "genero", "Gente simples, com um voto e um bom palpite.", "Não tem poder noturno. Sua força é observar, argumentar e votar.", { max: 30, auto: 30 }),
     R("irmaos", "Irmão de Sangue", "aldeoes", "passivo", 3, "genero", "Cresceram na mesma casa e confiam um no outro.", "Conhece os outros Irmãos de Sangue desde o início da partida.", { auto: 3, pair: true, rules: ["Entram sempre pelo menos dois."] }),
-    R("amaldicoado", "Amaldiçoado", "aldeoes", "passivo", -2, "guia", "Carrega no sangue uma mordida antiga.", "É da vila até ser atacado pelos lobos. Em vez de morrer, vira lobisomem.", { rules: ["Depois de transformado, vence com a alcateia e age com ela.", "No modo de chamada, é acordado toda noite para saber se mudou."] }),
+    R("amaldicoado", "Amaldiçoado", "aldeoes", "passivo", -2, "guia", "Carrega no sangue uma mordida antiga.", "É da vila até ser atacado pelos lobos. Em vez de morrer, vira lobisomem.", { rules: ["Depois de transformado, vence com a alcateia e ataca com ela.", "Toda noite, a tela diz se a maldição despertou."] }),
     R("durao", "Durão", "aldeoes", "passivo", 3, "naoconf", "Já levou coice, raio e praga. Continua de pé.", "Se for atacado à noite, aguenta até o anoitecer seguinte.", { rules: ["Passa o dia ferido, conversa e vota normalmente."] }),
     R("principe", "Príncipe", "aldeoes", "passivo", 3, "genero", "Largou a coroa, mas guardou o anel.", "Na primeira vez em que a vila votar por sua eliminação, revela a identidade e sobrevive.", {}),
     R("regente", "Regente", "aldeoes", "passivo", -3, "guia", "Todos sabem quem governa. Os lobos também.", "Sua identidade é pública desde o início. Se morrer, a vila perde.", { max: 1, auto: 0, rules: ["Não entra em composições automáticas; escolha a quantidade."] }),
@@ -134,7 +132,7 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
     R("prefeito", "Prefeito", "especiais", "dia", 2, "guia", "Fala pouco em público. Quando fala, pesa.", "De dia, pode se revelar. A partir daí, seu voto vale por dois.", {}),
     R("pacifista", "Pacifista", "especiais", "dia", 2, "naoconf", "Prefere a verdade à forca.", "Uma vez, de dia, revela a todos o personagem de um jogador e cancela a votação do dia.", {}),
     R("lobisomem", "Lobisomem", "lobos", "noite", -6, "genero", "De dia, vizinho. De noite, fome.", "Toda noite, a alcateia escolhe junta uma vítima.", { max: 30, auto: 30, pack: true, rank: 2, rules: ["Os lobos se conhecem desde o início."] }),
-    R("alfa", "Lobo Alfa", "lobos", "noite", -8, "naoconf", "Os outros comem depois.", "Sua escolha vale por dois quando a alcateia vota na vítima.", { max: 1, pack: true, rank: 9, aura: "Desconhecida", rules: ["No modo de chamada, a alcateia decide junta e o Alfa dá a palavra final."] }),
+    R("alfa", "Lobo Alfa", "lobos", "noite", -8, "naoconf", "Os outros comem depois.", "Sua escolha vale por dois quando a alcateia vota na vítima.", { max: 1, pack: true, rank: 9, aura: "Desconhecida" }),
     R("farejadora", "Loba Farejadora", "lobos", "noite", -8, "naoconf", "Sente o cheiro do segredo antes do sangue.", "Além do ataque, descobre toda noite o personagem de um jogador.", { pack: true, rank: 8 }),
     R("filhote", "Lobo Filhote", "lobos", "noite", -7, "naoconf", "Pequeno, faminto e muito mimado.", "Marca um jogador. Se o Filhote morrer, o marcado morre junto.", { pack: true, rank: 1 }),
     R("xama", "Lobo Xamã", "lobos", "noite", -7, "naoconf", "Pinta de culpa quem é inocente.", "Enfeitiça um jogador. Na noite seguinte, ele parecerá lobisomem para quem investigar.", { pack: true, rank: 5 }),
@@ -152,6 +150,54 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
     R("seita", "Líder da Seita", "ameacas", "noite", -6, "naoconf", "A porta está sempre aberta. Só para entrar.", "Toda noite, tenta converter um jogador. Lobos e outras ameaças resistem.", { max: 1, threat: true, goal: "Converter todos os vivos.", win: "Vence, com os fiéis, quando todos os vivos forem da seita.", rules: ["Convertidos mantêm seus poderes, mas passam a vencer com a seita.", "Se o Líder morrer, a seita se desfaz e todos voltam ao time de origem."] }),
     R("flautista", "Flautista", "ameacas", "noite", -5, "genero", "Você não ouviu nada. Ainda assim, assobia.", "Toda noite, encanta até dois jogadores.", { max: 1, threat: true, goal: "Encantar todos os vivos.", win: "Vence se estiver vivo quando todos os outros vivos estiverem encantados." })
   ];
+  var SHORT = {
+    aldeao: "Sem poder. Observe, convença e vote.",
+    irmaos: "Você conhece os outros irmãos.",
+    amaldicoado: "Se os lobos atacarem você, vira lobo.",
+    durao: "Atacado à noite, aguenta até o anoitecer seguinte.",
+    principe: "Escapa da primeira votação que o condenar.",
+    regente: "Todos sabem quem você é. Se morrer, a vila perde.",
+    vidente: "Toda noite, vê o personagem de alguém.",
+    aprendiz: "Vira Vidente quando não houver outra viva.",
+    auras: "Toda noite, vê se alguém é bom ou mau.",
+    detetive: "Toda noite, compara o time de dois jogadores.",
+    sentinela: "Vigia alguém. Se morrer, você recebe dois suspeitos.",
+    curandeiro: "Toda noite, protege outro jogador.",
+    guarda: "Protege alguém. Aguenta um ataque; o segundo mata.",
+    bruxa: "Uma poção salva, outra mata. Uma vez cada.",
+    armadilheiro: "Sua armadilha protege alguém e mata um lobo.",
+    carcereiro: "Prende alguém para a noite seguinte. Pode executar um preso.",
+    medium: "Uma vez, traz de volta um morto da vila.",
+    dama: "Visita alguém e escapa de ataques. Cuidado com quem visita.",
+    cupido: "Na primeira noite, une dois jogadores.",
+    vingadora: "Marca alguém. Se você morrer, leva junto.",
+    fofoqueiro: "Marca alguém. Se você morrer, revela quem é.",
+    florista: "Uma vez, salva alguém da votação.",
+    cacador: "Ao morrer, leva alguém junto.",
+    pistoleiro: "Duas balas para usar de dia.",
+    padre: "Uma vez, água benta: mata um lobo ou mata você.",
+    prefeito: "Revele-se de dia e seu voto vale dois.",
+    pacifista: "Uma vez, revela alguém e cancela a votação.",
+    lobisomem: "Toda noite, a alcateia ataca alguém.",
+    alfa: "Ataca com a alcateia. Sua escolha vale dois.",
+    farejadora: "Ataca e descobre o personagem de alguém.",
+    filhote: "Ataca e marca alguém para levar se morrer.",
+    xama: "Ataca e faz um inocente parecer lobo.",
+    sombra: "Ataca. Uma vez, salva alguém da votação.",
+    pesadelo: "Ataca. Duas vezes, impede alguém de agir.",
+    furioso: "Uma vez, o ataque ignora proteções.",
+    feiticeira: "Ajuda os lobos procurando a Vidente.",
+    cumplice: "Conhece os lobos e vence com eles.",
+    bobo: "Vence se a vila votar para eliminar você.",
+    recompensa: "Vence se a vila eliminar seu alvo no voto.",
+    andarilho: "Vence se chegar vivo ao fim.",
+    serial: "Toda noite, mata alguém. Vence se sobrar por último.",
+    incendiario: "Encharque jogadores e depois acenda o fogo.",
+    corruptor: "Cala alguém, que morre ao anoitecer.",
+    seita: "Converta todos os vivos para vencer.",
+    flautista: "Encante todos os vivos para vencer."
+  };
+  for (const r of ROLES) r.short = SHORT[r.id] || r.ability;
   var map = new Map(ROLES.map((r) => [r.id, r]));
   var custom = [];
   function setCustom(list) {
@@ -290,7 +336,7 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
 
   // src/engine.js
   var DEFAULTS = {
-    noite: "chamada",
+    noite: "passagem",
     votoSecreto: false,
     revelar: "papel",
     empate: "ninguem",
@@ -306,8 +352,6 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
     repetirCura: true,
     neutroEncerra: true,
     dividaLobos: true,
-    codigo: "ficha",
-    voz: true,
     som: true,
     composicao: true
   };
@@ -363,7 +407,7 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
       players: names.map((name, id) => {
         const r = sh[id];
         count[r] = (count[r] || 0) + 1;
-        return { id, name, role: r, n: total[r] > 1 ? count[r] : 0, alive: true, notes: [], used: {}, pin: "", know: [] };
+        return { id, name, role: r, n: total[r] > 1 ? count[r] : 0, alive: true, notes: [], used: {}, know: [] };
       })
     };
     const wolves = g.players.filter(isWolf2);
@@ -376,6 +420,7 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
         } else p2.fell = true;
       }
       if (isWolf2(p2)) p2.know = wolves.filter((x) => x !== p2).map((x) => x.id);
+      if (k === "regente") p2.shown = true;
       if (k === "cumplice") p2.know = wolves.map((x) => x.id);
       if (k === "irmaos") p2.know = g.players.filter((x) => x !== p2 && K(x) === "irmaos").map((x) => x.id);
     }
@@ -521,7 +566,7 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
       use(p2, "night");
       act(g, p2, "pesadelo", m, t);
     } },
-    amaldicoado: { prompt: (g, p2) => info(p2.turned ? "A maldição despertou: você é um lobisomem. A partir de agora, acorde com a alcateia." : "A maldição ainda dorme. Você continua humano."), run() {
+    amaldicoado: { prompt: (g, p2) => info(p2.turned ? "A maldição despertou: você é um lobisomem. A partir de agora, você ataca com a alcateia." : "A maldição ainda dorme. Você continua humano."), run() {
     } },
     serial: { prompt: (g, p2) => canPrey(g) ? { text: "Quem não verá o amanhecer?", modes: [mode("matar", "Matar", others(g, p2), 1, 1, true), PASS] } : info("A primeira noite é calma. Espere."), run: (g, p2, m, t) => act(g, p2, "serial", m, t) },
     incendiario: {
@@ -1143,20 +1188,28 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
   } catch {
   }
   setCustom(S2.customs);
+  for (const s of [S2.settings, S2.g?.settings]) if (s) {
+    s.noite = "passagem";
+    delete s.voz;
+    delete s.codigo;
+  }
+  if (S2.g?.phase === "noite" && S2.g.steps.some((s) => !s.seat)) {
+    startNight(S2.g);
+    S2.g.ti = 0;
+  }
   var save = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify(S2));
     } catch {
     }
   };
-  var U = { scr: "home", sheet: null, open: false, sel: [], mode: null, pin: "", err: "", fb: null, stage: "", who: null, cat: "todos", exp: null, edit: null, preset: null, t0: 0, left: 0, run: false, form: {}, idx: 0 };
-  var cover = () => Object.assign(U, { open: false, sel: [], mode: null, pin: "", err: "", stage: "" });
+  var U = { scr: "home", sheet: null, open: false, sel: [], mode: null, err: "", fb: null, stage: "", who: null, cat: "todos", exp: null, edit: null, preset: null, t0: 0, left: 0, run: false, form: {}, idx: 0 };
+  var cover = () => Object.assign(U, { open: false, sel: [], mode: null, err: "", stage: "" });
   var h = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   var IC = { back: "M15 5l-7 7 7 7", x: "M6 6l12 12M18 6L6 18", up: "M6 15l6-6 6 6", dn: "M6 9l6 6 6-6", ed: "M4 20h4L19 9l-4-4L4 16z", info: "M12 11v6M12 7v.01M12 3a9 9 0 100 18 9 9 0 000-18", menu: "M5 7h14M5 12h14M5 17h14", plus: "M12 5v14M5 12h14", minus: "M5 12h14", ok: "M5 12l5 5 9-10" };
   var ic = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
   var ib = (a, n, label2, v = "", dis) => `<button class="i" data-a="${a}" data-v="${h(v)}" aria-label="${h(label2)}" ${dis ? "disabled" : ""}>${ic(n)}</button>`;
   var btn = (a, t, c = "", v = "", dis) => `<button class="b ${c}" data-a="${a}" data-v="${h(v)}" ${dis ? "disabled" : ""}><span>${t}</span></button>`;
-  var hold = (a, t, c = "pri", v = "", dis) => `<button class="b ${c}" data-hold data-a="${a}" data-v="${h(v)}" ${dis ? "disabled" : ""}><span>${t}<small>Segure para confirmar</small></span></button>`;
   var seg = (a, opts, cur) => `<div class="seg">${opts.map(([v, t]) => `<button data-a="${a}" data-v="${h(v)}" aria-pressed="${String(v) === String(cur)}">${h(t)}</button>`).join("")}</div>`;
   var sw = (a, v, on, label2) => `<button class="sw" role="switch" data-a="${a}" data-v="${h(v)}" aria-checked="${!!on}" aria-label="${h(label2)}"></button>`;
   var step = (a, v, n, lo, hi, txt) => `<div class="stp">${ib(a, "minus", "Diminuir", v + ":-1", n <= lo)}<b>${txt ?? n}</b>${ib(a, "plus", "Aumentar", v + ":1", n >= hi)}</div>`;
@@ -1184,31 +1237,12 @@ dl{margin:0}dt{font-weight:800;color:var(--y);font-size:15px}dd{margin:0 0 12px}
   };
   var bell = () => [523, 659, 784].forEach((f, i) => setTimeout(() => tone(f, 1.6), i * 180));
   var dusk = () => [196, 147, 110].forEach((f, i) => setTimeout(() => tone(f, 2.2, 0.16, "triangle"), i * 260));
-  var speak = (t) => {
-    if (!S2.settings.voz || !window.speechSynthesis) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t);
-      u.lang = "pt-BR";
-      u.rate = 0.92;
-      u.pitch = 0.85;
-      const v = speechSynthesis.getVoices().find((x) => x.lang.replace("_", "-") === "pt-BR");
-      if (v) u.voice = v;
-      speechSynthesis.speak(u);
-    } catch {
-    }
-  };
   var lock;
   var awake = async () => {
     try {
       if (!lock || lock.released) lock = await navigator.wakeLock.request("screen");
     } catch {
     }
-  };
-  var auto;
-  var later = (f, ms) => {
-    clearTimeout(auto);
-    auto = setTimeout(f, ms);
   };
   var V = {};
   V.home = () => `<section class="s home"><div class="pic">${scene("noite", "Breu")}<h1 class="vh">Breu</h1></div><div class="foot over"><p class="tag">A cidade dorme. Alguém, não.</p>
@@ -1245,15 +1279,15 @@ ${Object.entries(CATS).map(([c, t]) => {
     const L = allRoles().filter((r) => U.cat === "todos" || (U.cat === "custom" ? r.ref === "custom" : r.cat === U.cat));
     return `<section class="s">${top("Personagens e funções")}<div class="flt">${[["todos", "Todos"], ...Object.entries(CATS), ["custom", "Criados por você"]].map(([k, t]) => `<button data-a="cat" data-v="${k}" aria-pressed="${U.cat === k}">${t}</button>`).join("")}</div><div class="body"><div class="grid">${L.map((r) => `<button class="card" data-a="sheet" data-v="role:${r.id}"><span class="pt">${art(r.id)}</span><b>${h(r.name)}</b></button>`).join("")}</div>${L.length ? "" : '<p class="mut">Dê outro nome e outra história à habilidade de um personagem existente.</p>'}</div><div class="foot">${btn("sheet", "Criar personagem", "", "custom")}</div></section>`;
   };
-  var HOW = [["A ideia", "Cada jogador recebe um personagem secreto. A vila tenta descobrir quem são os lobos. Os lobos tentam não ser descobertos. Quem sabe mentir vive mais."], ["Um celular só", "O aparelho passa de mão em mão. Só olhe a tela quando ela chamar o seu nome, e cubra antes de entregar. Se o app sair da frente, os segredos se escondem sozinhos."], ["Código pessoal", "No sorteio, cada um cria um código de quatro números. Ele abre a ficha e os poderes durante o dia, para ninguém consultar o personagem alheio."], ["A noite, por chamada", "Todos fecham os olhos e o celular fica no centro da mesa. A voz chama um personagem por vez. Quem for chamado abre os olhos, faz sua escolha, devolve o celular e volta a dormir."], ["A noite, por passagem", "Sem fechar os olhos: todos recebem o celular em ordem e fazem alguma coisa, mesmo quem não tem poder. Assim ninguém sabe quem agiu. Escolha o modo em Configurações."], ["O dia", "O app conta o que aconteceu. Conversem, acusem, defendam-se. Quem tiver poder diurno usa a opção Ficha e poderes."], ["A votação", "Cada vivo vota em alguém. O mais votado é eliminado, conforme a regra de empate. Eliminados não votam, não falam e não contam o que sabem."], ["Quem vence", "A vila vence sem ameaças vivas. Os lobos vencem quando são metade dos vivos. Neutros e ameaças solitárias têm objetivos próprios, descritos em cada personagem."], ["A ordem das coisas", "As escolhas da noite só valem ao amanhecer, todas juntas. Proteções vêm antes de ataques. Prisão, pesadelo e feitiço valem para a noite seguinte."]];
+  var HOW = [["A ideia", "Cada jogador recebe um personagem secreto. A vila tenta descobrir quem são os lobos. Os lobos tentam não ser descobertos. Quem sabe mentir vive mais."], ["Um celular só", "O aparelho passa de mão em mão. Só olhe a tela quando ela chamar o seu nome, e cubra antes de entregar. Se o app sair da frente, os segredos se escondem sozinhos."], ["A noite", "Todos recebem o celular em ordem e fazem alguma coisa, mesmo quem não tem poder. Assim ninguém sabe quem agiu."], ["O dia", "O app conta o que aconteceu. Conversem, acusem, defendam-se. Quem tiver poder diurno usa a opção Ficha e poderes."], ["A votação", "Cada vivo vota em alguém. O mais votado é eliminado, conforme a regra de empate. Eliminados não votam, não falam e não contam o que sabem."], ["Quem vence", "A vila vence sem ameaças vivas. Os lobos vencem quando são metade dos vivos. Neutros e ameaças solitárias têm objetivos próprios, descritos em cada personagem."], ["A ordem das coisas", "As escolhas da noite só valem ao amanhecer, todas juntas. Proteções vêm antes de ataques. Prisão, pesadelo e feitiço valem para a noite seguinte."]];
   V.how = () => `<section class="s">${top("Como jogar")}<div class="body">${HOW.map(([a, b]) => `<h2>${a}</h2><p>${b}</p>`).join("")}</div></section>`;
   var secs = (n) => n ? n < 60 ? n + " s" : `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}` : "Livre";
   var SET = [
     ["Partida", [["mesa", "Quantidade de jogadores", "Livre aceita de 4 a 24.", "num", 0, 24, 1], ["maxRodadas", "Limite de noites e dias", "No fim do prazo, vencem os lobos se ainda houver algum vivo.", "num", 0, 15, 1], ["neutros", "Permitir neutros", "Inclui as ameaças solitárias."], ["composicao", "Mostrar a composição", "Antes do sorteio, a mesa vê quais personagens estão em jogo."]]],
-    ["Noite", [["noite", "Como a noite acontece", "", "seg", [["chamada", "Chamada por voz"], ["passagem", "Passagem do celular"]]], ["noiteCalma", "Primeira noite sem mortes", "Lobos e assassinos só se reconhecem."], ["repetirCura", "Curandeiro pode repetir", "Protege o mesmo jogador em noites seguidas."], ["voz", "Narração em voz alta", "Usa a voz do próprio iPhone, sem internet."], ["som", "Efeitos sonoros", ""]]],
+    ["Noite", [["noiteCalma", "Primeira noite sem mortes", "Lobos e assassinos só se reconhecem."], ["repetirCura", "Curandeiro pode repetir", "Protege o mesmo jogador em noites seguidas."], ["som", "Efeitos sonoros", ""]]],
     ["Dia", [["tempoDebate", "Tempo de discussão", "", "time", 0, 900, 30], ["poderesDia", "Poderes durante o dia", "Pistoleiro, Exorcista, Prefeito e Pacifista."], ["revelar", "Ao ser eliminado, revelar", "", "seg", [["papel", "Personagem"], ["time", "Só o time"], ["nada", "Nada"]]]]],
     ["Votação", [["votoSecreto", "Voto secreto", "O celular passa por cada votante e o resultado mostra só os totais."], ["tempoVoto", "Tempo por votante", "Se acabar, conta como abstenção.", "time", 0, 180, 15], ["abster", "Permitir abstenção", ""], ["maioria", "Exigir maioria absoluta", "Mais da metade dos votos para eliminar."], ["empate", "Em caso de empate", "", "seg", [["ninguem", "Ninguém sai"], ["segundo", "Segundo turno"], ["sorteio", "Sorteio"], ["todos", "Todos saem"]]]]],
-    ["Regras e privacidade", [["neutroEncerra", "Vitória do Bobo encerra", "Vale também para o Caçador de Recompensas. Desligado, a partida continua sem eles."], ["codigo", "Pedir código pessoal", "", "seg", [["ficha", "De dia"], ["sempre", "Sempre"], ["nunca", "Nunca"]]]]]
+    ["Regras", [["neutroEncerra", "Vitória do Bobo encerra", "Vale também para o Caçador de Recompensas. Desligado, a partida continua sem eles."]]]
   ];
   V.settings = () => `<section class="s">${top("Configurações")}<div class="body">${S2.g && !S2.g.over ? '<p class="msg">Há uma partida em andamento. As mudanças valem a partir da próxima.</p>' : ""}${SET.map(([t, l2]) => `<h2>${t}</h2>${l2.map(([k, n, d, ty, a, b, st]) => {
     const v = S2.settings[k], tx = `<div><b>${n}</b>${d ? `<small>${d}</small>` : ""}</div>`;
@@ -1262,22 +1296,17 @@ ${Object.entries(CATS).map(([c, t]) => {
   var menu = () => `<header class="top"><h1>${S2.g.phase === "distribuicao" ? "Sorteio" : `${["noite"].includes(S2.g.phase) ? "Noite" : "Dia"} ${S2.g.round}`}</h1>${ib("sheet", "menu", "Menu da partida", "menu")}</header>`;
   var passTo = (name, sub, a = "took") => `<section class="s">${menu()}<div class="mid"><p class="lead" style="margin:0">Entregue o celular para</p><p class="big">${h(name)}</p><p class="lead mut">${sub}</p></div><div class="foot">${btn(a, `Estou com o celular`, "pri")}</div></section>`;
   var phase = (kind, title, text, foot) => `<section class="s phase ${kind === "dia" ? "dia" : ""}">${scene(kind, "", false)}${menu()}<div class="mid"><p class="big">${title}</p><p class="lead">${text}</p></div><div class="foot over">${foot}</div></section>`;
-  var pinPad = (title, sub) => `<section class="s"><div class="mid"><p class="big" style="font-size:40px">${title}</p><p class="lead mut">${sub}</p><div class="dots ${U.err ? "shake" : ""}">${[0, 1, 2, 3].map((i) => `<i class="${i < U.pin.length ? "f" : ""}"></i>`).join("")}</div>${U.err ? `<p style="color:var(--r);margin:10px 0 0" role="alert">${U.err}</p>` : ""}<div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "⌫"].map((k) => k === "" ? "<span></span>" : `<button data-a="key" data-v="${k}" ${k === "⌫" ? 'aria-label="Apagar"' : ""}>${k}</button>`).join("")}</div></div></section>`;
   var picks = (ids, sel = U.sel) => `<div class="pk">${ids.map((i) => `<button data-a="pick" data-v="${i}" aria-pressed="${sel.includes(i)}">${h(P2(S2.g, i).name)}</button>`).join("")}</div>`;
   var events = (g) => g.events.map((e, i) => `<div class="ev ${e.type}" style="animation-delay:${i * 0.35}s">${h(e.text)}</div>`).join("");
-  var faceUp = (p2) => {
-    const r = role(p2.role);
-    return `<div class="rev"><div class="flip"><div>${pt(p2.role)}${moonBack}</div></div><h2>${h(r.name)}${p2.n ? " " + p2.n : ""}</h2><p>${teamTag(p2.role)}</p><p>${h(r.ability)}</p>${secrets(S2.g, p2).map((s) => `<div class="nt new">${h(s)}</div>`).join("")}<p class="sm mut">${h(r.win)}</p>${p2.n && S2.g.settings.noite === "chamada" && r.when === "noite" && !r.pack ? `<p class="sm mut">À noite, atenda quando ouvir “${h(r.name)} ${p2.n}”.</p>` : ""}</div>`;
-  };
+  var faceUp = (p2) => `<div class="rev"><div class="flip"><div>${pt(p2.role)}${moonBack}</div></div><h2>${h(role(p2.role).name)}</h2><p>${teamTag(p2.role)}</p><p class="lead">${h(role(p2.role).short)}</p>${secrets(S2.g, p2).map((s) => `<div class="nt new">${h(s)}</div>`).join("")}</div>`;
   var promptUI = (q, submitA) => {
     if (!q.modes.length) return { body: `<p style="font-size:20px">${h(q.text)}</p>`, foot: null };
     const m = q.modes.find((x) => x.id === U.mode) || q.modes[0];
     U.mode = m.id;
     U.max = m.max;
     const ok = U.sel.length >= m.min && U.sel.length <= m.max;
-    return { body: `<p style="font-size:20px">${h(q.text)}</p>${q.modes.length > 1 ? seg("pmode", q.modes.map((x) => [x.id, x.label]), m.id) : ""}${m.max ? `${m.max > 1 ? `<p class="mut" style="margin:12px 0 0">Escolha ${m.min === m.max ? m.max : "até " + m.max}.</p>` : ""}${picks(m.cands)}` : ""}`, foot: hold(submitA, h(m.label), m.danger ? "dan" : "pri", "", !ok) };
+    return { body: `<p style="font-size:20px">${h(q.text)}</p>${q.modes.length > 1 ? seg("pmode", q.modes.map((x) => [x.id, x.label]), m.id) : ""}${m.max ? `${m.max > 1 ? `<p class="mut" style="margin:12px 0 0">Escolha ${m.min === m.max ? m.max : "até " + m.max}.</p>` : ""}${picks(m.cands)}` : ""}`, foot: btn(submitA, h(m.label), m.danger ? "dan" : "pri", "", !ok) };
   };
-  var needPin = (p2, day) => p2.pin && (S2.g.settings.codigo === "sempre" || day && S2.g.settings.codigo === "ficha");
   var G = {};
   V.game = () => {
     const g = S2.g;
@@ -1287,24 +1316,21 @@ ${Object.entries(CATS).map(([c, t]) => {
   };
   G.distribuicao = (g) => {
     if (U.stage === "" && g.turn === 0 && !U.began) return `<section class="s">${menu()}<div class="body"><h2>Personagens sorteados</h2>${g.settings.composicao ? `<p class="mut">A mesa pode ver o que está em jogo. Quem é quem, só o celular sabe.</p><div class="grid">${g.comp.map(([id, n]) => `<div class="card">${pt(id)}<b>${h(role(id).name)}${n > 1 ? ` ×${n}` : ""}</b></div>`).join("")}</div>` : `<p>${g.players.length} personagens foram sorteados. Só cada jogador verá o seu.</p>`}</div><div class="foot">${btn("begin", "Distribuir em segredo", "pri")}</div></section>`;
-    if (g.turn >= g.players.length) return phase("noite", "Todos prontos", g.settings.noite === "chamada" ? "Deixe o celular no centro da mesa, com o volume alto." : "O celular vai passar por todos durante a noite.", hold("night", "Começar a noite"));
+    if (g.turn >= g.players.length) return phase("noite", "Todos prontos", (() => {
+      const r = g.players.find((p3) => K(p3) === "regente");
+      return (r ? `${h(r.name)} governa a vila, e todos sabem disso. ` : "") + "O celular vai passar por todos durante a noite.";
+    })(), btn("night", "Começar a noite"));
     const p2 = g.players[g.turn];
     if (U.stage === "") return passTo(p2.name, "Os outros olham para o lado.");
-    if (U.stage === "pin") return pinPad("Crie seu código", "Quatro números que só você saiba. Ele abre sua ficha durante a partida.");
     if (U.stage === "down") return `<section class="s"><div class="mid"><p class="big" style="font-size:40px;margin-bottom:18px">${h(p2.name)}</p><div class="down">${moonBack}</div><p class="lead mut">Confira se ninguém está olhando.</p></div><div class="foot">${btn("see", "Ver meu personagem", "pri")}</div></section>`;
     return `<section class="s"><div class="body" style="padding-top:calc(20px + env(safe-area-inset-top,0px))">${faceUp(p2)}</div><div class="foot">${btn("hide", "Ocultar personagem", "pri")}</div></section>`;
   };
   G.noite = (g) => {
     const st = g.steps[g.turn];
-    if (!U.nightOn) return phase("noite", "A cidade está dormindo", g.settings.noite === "chamada" ? "Todos fecham os olhos. Só abra quando ouvir seu personagem." : "Silêncio. O celular vai passar por todos.", hold("nightgo", "Começar a noite " + g.round));
-    if (!st) return phase("noite", "A noite acabou", "Todos podem abrir os olhos.", hold("dawn", "Amanhecer"));
-    if (U.stage === "sleep") return phase("noite", st.plural ? "Voltem a dormir" : "Volte a dormir", "Deixe o celular no centro e feche os olhos.", '<p class="ct mut" style="margin:0">A próxima chamada vem em instantes.</p>');
-    if (U.stage === "") {
-      if (st.seat) return passTo(st.name, "Os outros olham para o lado.");
-      return `<section class="s">${menu()}<div class="mid"><div class="down" style="border-radius:18px;overflow:hidden">${art(st.art)}</div><p class="big" style="margin-top:18px">${h(st.name)}</p><p class="lead">${st.plural ? "Acordem e peguem o celular." : "Acorde e pegue o celular."}</p></div><div class="foot">${btn("took", st.plural ? "Acordamos" : "Acordei", "pri")}</div></section>`;
-    }
+    if (!U.nightOn) return phase("noite", "A cidade está dormindo", "Silêncio. O celular vai passar por todos.", btn("nightgo", "Começar a noite " + g.round));
+    if (!st) return phase("noite", "A noite acabou", "Reúna todos antes de amanhecer.", btn("dawn", "Amanhecer"));
+    if (U.stage === "") return passTo(st.name, "Os outros olham para o lado.");
     const ps = st.who.map((i) => P2(g, i));
-    if (U.stage === "pin") return pinPad("Seu código", st.plural ? "De qualquer um da alcateia." : "Digite para continuar.");
     const head = `<div class="hero"><div class="pt">${art(st.art || ps[0].role)}</div><div><h2>${h(st.seat ? role(ps[0].role).name : st.name)}</h2><span class="mut">Noite ${g.round}</span></div></div>`;
     const wrap = (b, f) => `<section class="s"><div class="body" style="padding-top:calc(18px + env(safe-area-inset-top,0px))">${head}${b}</div><div class="foot">${f}</div></section>`;
     if (U.fb) return wrap(`<h2>${h(U.fb.title)}</h2>${U.fb.role ? `<div class="flip"><div>${pt(U.fb.role)}${moonBack}</div></div>` : ""}<p style="font-size:20px;margin-top:14px">${h(U.fb.text)}</p>`, btn("fbok", "Entendi", "pri"));
@@ -1312,26 +1338,25 @@ ${Object.entries(CATS).map(([c, t]) => {
     const q = U.q ||= promptFor(g, st, g.ti || 0), ui = promptUI(q, "act");
     return wrap(`${news.map((n) => `<div class="nt new">${h(n.text)}</div>`).join("")}${st.seat ? secrets(g, ps[0]).map((s) => `<div class="nt">${h(s)}</div>`).join("") : st.plural ? `<div class="nt">${ps.map((p2) => h(p2.name)).join(", ")}</div>` : ""}${ui.body}`, ui.foot || btn("skip", "Continuar", "pri"));
   };
-  G.amanhecer = (g) => U.stage !== "ev" ? phase("dia", "A cidade acorda", "Reúna todos antes de ver o que aconteceu.", hold("evs", "Ver o que aconteceu")) : evView(g, "O que a noite deixou", "Começar o dia");
+  G.amanhecer = (g) => U.stage !== "ev" ? phase("dia", "A cidade acorda", "Reúna todos antes de ver o que aconteceu.", btn("evs", "Ver o que aconteceu")) : evView(g, "O que a noite deixou", "Começar o dia");
   G.ronda = (g) => {
     const p2 = alive(g)[g.turn];
-    return U.stage === "" ? passTo(p2.name, "Alguém pode ter um aviso. Todos olham, para ninguém saber quem.") : U.stage === "pin" ? pinPad("Seu código", "Digite para ver seus avisos.") : `<section class="s"><div class="body" style="padding-top:calc(24px + env(safe-area-inset-top,0px))"><h2>${h(p2.name)}</h2>${(U.news ||= readNotes(p2)).map((n) => `<div class="nt new">${h(n.text)}</div>`).join("") || "<p>Nenhum aviso para você. Espere uns segundos antes de devolver.</p>"}${secrets(g, p2).map((s) => `<div class="nt">${h(s)}</div>`).join("")}</div><div class="foot">${btn("rnext", "Ocultar", "pri")}</div></section>`;
+    return U.stage === "" ? passTo(p2.name, "Alguém pode ter um aviso. Todos olham, para ninguém saber quem.") : `<section class="s"><div class="body" style="padding-top:calc(24px + env(safe-area-inset-top,0px))"><h2>${h(p2.name)}</h2>${(U.news ||= readNotes(p2)).map((n) => `<div class="nt new">${h(n.text)}</div>`).join("") || "<p>Nenhum aviso para você. Espere uns segundos antes de devolver.</p>"}${secrets(g, p2).map((s) => `<div class="nt">${h(s)}</div>`).join("")}</div><div class="foot">${btn("rnext", "Ocultar", "pri")}</div></section>`;
   };
   var evView = (g, title, next) => {
     if (g.pending.length && !g.over) {
       const p2 = P2(g, g.pending[0].pid);
-      return `<section class="s">${menu()}<div class="body">${events(g)}<h2>${h(p2.name)} era Caçador</h2><p>Antes de cair, pode levar alguém junto.</p>${U.max = 1, picks(alive(g).map((x) => x.id))}</div><div class="foot">${hold("shot", "Atirar", "dan", "", !U.sel.length)}${btn("noshot", "Não atirar", "gho")}</div></section>`;
+      return `<section class="s">${menu()}<div class="body">${events(g)}<h2>${h(p2.name)} era Caçador</h2><p>Antes de cair, pode levar alguém junto.</p>${U.max = 1, picks(alive(g).map((x) => x.id))}</div><div class="foot">${btn("shot", "Atirar", "dan", "", !U.sel.length)}${btn("noshot", "Não atirar", "gho")}</div></section>`;
     }
     return `<section class="s">${menu()}<div class="body"><h2>${title}</h2>${events(g)}</div><div class="foot">${btn("evnext", g.over ? "Ver quem venceu" : next, "pri")}</div></section>`;
   };
   var roster = (g) => `<div class="liv">${g.players.map((p2) => `<div class="${p2.alive ? "" : "x"}">${h(p2.name)}${p2.shown ? `<small>${h(roleName(p2))}</small>` : p2.mute === g.round && p2.alive ? "<small>Sem voz hoje</small>" : ""}</div>`).join("")}</div>`;
-  G.dia = (g) => U.stage === "ev" ? evView(g, "Em plena praça", "Voltar ao debate") : `<section class="s">${menu()}<div class="body">${g.settings.tempoDebate ? `<div class="clock" id="clk" role="timer">${secs(U.left) === "Livre" ? "0:00" : clock(U.left)}</div><div class="tms">${btn("run", U.run ? "Pausar" : "Iniciar", "")}${btn("more", "+30 s", "")}</div>` : '<h2 class="ct">Hora do debate</h2>'}<p class="ct mut">${g.noVote ? "Hoje não haverá votação." : "Conversem, acusem, defendam-se."}</p><h2>${alive(g).length} vivos</h2>${roster(g)}</div><div class="foot">${btn("ask", g.settings.poderesDia ? "Ficha e poderes" : "Ver minha ficha")}${g.noVote ? hold("dusk", "Encerrar o dia") : hold("vote", "Abrir votação")}</div></section>`;
+  G.dia = (g) => U.stage === "ev" ? evView(g, "Em plena praça", "Voltar ao debate") : `<section class="s">${menu()}<div class="body">${g.settings.tempoDebate ? `<div class="clock" id="clk" role="timer">${secs(U.left) === "Livre" ? "0:00" : clock(U.left)}</div><div class="tms">${btn("run", U.run ? "Pausar" : "Iniciar", "")}${btn("more", "+30 s", "")}</div>` : '<h2 class="ct">Hora do debate</h2>'}<p class="ct mut">${g.noVote ? "Hoje não haverá votação." : "Conversem, acusem, defendam-se."}</p><h2>${alive(g).length} vivos</h2>${roster(g)}</div><div class="foot">${btn("ask", g.settings.poderesDia ? "Ficha e poderes" : "Ver minha ficha")}${g.noVote ? btn("dusk", "Encerrar o dia") : btn("vote", "Abrir votação")}</div></section>`;
   var clock = (n) => `${Math.floor(Math.max(0, n) / 60)}:${String(Math.max(0, n) % 60).padStart(2, "0")}`;
   G.votacao = (g) => {
     const vs = voters(g), p2 = vs[g.turn], sec = g.settings.votoSecreto;
-    if (!p2) return `<section class="s">${menu()}<div class="mid"><p class="big">Votos na mesa</p><p class="lead">Todos os ${vs.length} já votaram.</p></div><div class="foot">${hold("count", "Revelar resultado")}${sec ? "" : btn("vback", "Corrigir último voto", "gho")}</div></section>`;
+    if (!p2) return `<section class="s">${menu()}<div class="mid"><p class="big">Votos na mesa</p><p class="lead">Todos os ${vs.length} já votaram.</p></div><div class="foot">${btn("count", "Revelar resultado")}${sec ? "" : btn("vback", "Corrigir último voto", "gho")}</div></section>`;
     if (sec && U.stage === "") return passTo(p2.name, `Voto ${g.turn + 1} de ${vs.length}. Só você verá.`);
-    if (sec && U.stage === "pin") return pinPad("Seu código", "Digite para votar.");
     const c = candidates(g).filter((i) => i !== p2.id);
     U.max = 1;
     return `<section class="s">${sec ? `<div style="height:calc(16px + env(safe-area-inset-top,0px))"></div>` : menu()}<div class="body"><p class="mut" style="margin:0">Voto ${g.turn + 1} de ${vs.length}${p2.mayor ? ", com peso dois" : ""}${g.revote ? ". Segundo turno" : ""}</p><div style="display:flex;justify-content:space-between;align-items:end;gap:12px"><h2 style="font-size:36px;margin:4px 0">${h(p2.name)} vota em</h2>${g.settings.tempoVoto ? `<b id="clk" style="font:800 34px/1.2 var(--f)">${clock(U.left)}</b>` : ""}</div>${picks(c)}</div><div class="foot">${btn("cast", "Confirmar voto", "pri", "", !U.sel.length)}${g.settings.abster || !c.length ? btn("blank", "Abster-se", "gho") : ""}${!sec && g.turn ? btn("vback", "Voltar um voto", "gho") : ""}</div></section>`;
@@ -1339,7 +1364,7 @@ ${Object.entries(CATS).map(([c, t]) => {
   G.resultado = (g) => {
     if (g.pending.length && !g.over) return evView(g, "", "");
     const mx = g.result.rows[0]?.n || 1;
-    return `<section class="s">${menu()}<div class="body"><h2>Resultado da votação</h2>${g.result.rows.map((r) => `<div class="bar"><div><span>${h(P2(g, r.id).name)}</span><span>${r.n}</span></div><i style="width:${r.n / mx * 100}%"></i>${g.settings.votoSecreto ? "" : `<span class="sm mut">${r.by.map((i) => h(P2(g, i).name)).join(", ")}</span>`}</div>`).join("")}${events(g)}</div><div class="foot">${g.over ? btn("evnext", "Ver quem venceu", "pri") : g.again ? btn("again", "Votar de novo", "pri") : hold("dusk", "Anoitecer")}</div></section>`;
+    return `<section class="s">${menu()}<div class="body"><h2>Resultado da votação</h2>${g.result.rows.map((r) => `<div class="bar"><div><span>${h(P2(g, r.id).name)}</span><span>${r.n}</span></div><i style="width:${r.n / mx * 100}%"></i>${g.settings.votoSecreto ? "" : `<span class="sm mut">${r.by.map((i) => h(P2(g, i).name)).join(", ")}</span>`}</div>`).join("")}${events(g)}</div><div class="foot">${g.over ? btn("evnext", "Ver quem venceu", "pri") : g.again ? btn("again", "Votar de novo", "pri") : btn("dusk", "Anoitecer")}</div></section>`;
   };
   G.anoitecer = (g) => evView(g, "Ao cair da noite", "Ir para a noite");
   G.fim = (g) => `<section class="s"><div class="body" style="padding:0"><div style="position:relative;height:46vh;overflow:hidden;background:${color(sideArt(g))}" class="pt">${art(sideArt(g))}</div><div style="padding:0 18px 20px"><p class="big" style="margin-top:18px">${h(g.over.title)}</p><p class="lead" style="margin:8px 0 0;max-width:none">${h(g.over.text)}</p><h2>Quem era quem</h2>${g.players.map((p2) => `<div class="row"><span class="th">${art(p2.role)}</span><div class="g"><h3>${h(p2.name)}</h3><span class="sm mut">${h(roleName(p2))}${p2.end ? `, caiu na rodada ${p2.end.r}` : ""}${p2.guess != null ? `. Desconfiava de ${h(P2(g, p2.guess).name)}` : ""}</span></div>${g.over.win.includes(p2.id) ? '<span class="win">Venceu</span>' : ""}</div>`).join("")}<h2>O que aconteceu</h2>${g.log.map((l2) => `<p class="sm" style="margin:0 0 6px"><b>${l2.r}.</b> ${h(l2.text)}</p>`).join("")}</div></div><div class="foot">${btn("rematch", "Jogar de novo", "pri")}<div class="two">${btn("go", "Mudar partida", "", "players")}${btn("quit", "Tela inicial")}</div></div></section>`;
@@ -1347,20 +1372,20 @@ ${Object.entries(CATS).map(([c, t]) => {
     const g = S2.g, p2 = U.priv >= 0 ? P2(g, U.priv) : null;
     if (!p2) return `<section class="s"><header class="top">${ib("pclose", "back", "Voltar")}<h1>De quem é a ficha?</h1></header><div class="body"><div class="pk">${alive(g).map((x) => `<button data-a="pwho" data-v="${x.id}">${h(x.name)}</button>`).join("")}</div></div></section>`;
     if (U.stage === "") return passTo(p2.name, "Só esta pessoa deve abrir a próxima tela.");
-    if (U.stage === "pin") return pinPad("Seu código", h(p2.name) + ", digite para abrir sua ficha.");
     const q = g.settings.poderesDia ? dayPower(g, p2) : { modes: [], text: "" }, ui = U.stage === "power" ? promptUI(q, "dayact") : null;
-    return `<section class="s"><div class="body" style="padding-top:calc(18px + env(safe-area-inset-top,0px))"><div class="hero">${pt(p2.role)}<div><h2>${h(role(p2.role).name)}</h2><span class="mut">${h(p2.name)}</span></div></div>${ui ? ui.body : `<p>${h(role(p2.role).ability)}</p>${secrets(g, p2).map((s) => `<div class="nt new">${h(s)}</div>`).join("")}${p2.notes.length ? `<h2>Suas anotações</h2>${[...p2.notes].reverse().map((n) => `<div class="nt">Rodada ${n.r}. ${h(n.text)}</div>`).join("")}` : ""}`}</div><div class="foot">${ui ? ui.foot || "" : q.modes.length ? btn("power", "Usar meu poder", "dan") : ""}${btn("pclose", "Ocultar", ui ? "gho" : "pri")}</div></section>`;
+    return `<section class="s"><div class="body" style="padding-top:calc(18px + env(safe-area-inset-top,0px))"><div class="hero">${pt(p2.role)}<div><h2>${h(role(p2.role).name)}</h2><span class="mut">${h(p2.name)}</span></div></div>${ui ? ui.body : `<p>${h(role(p2.role).short)}</p>${secrets(g, p2).map((s) => `<div class="nt new">${h(s)}</div>`).join("")}${p2.notes.length ? `<h2>Suas anotações</h2>${[...p2.notes].reverse().map((n) => `<div class="nt">Rodada ${n.r}. ${h(n.text)}</div>`).join("")}` : ""}`}</div><div class="foot">${ui ? ui.foot || "" : q.modes.length ? btn("power", "Usar meu poder", "dan") : ""}${btn("pclose", "Ocultar", ui ? "gho" : "pri")}</div></section>`;
   }
   var SH = {
     role: (id) => {
       const r = role(id);
-      return [`<div class="hero">${pt(id)}<div><h2>${h(r.name)}</h2>${teamTag(id)}</div></div><p>${h(r.desc)}</p><dl><dt>Categoria</dt><dd>${CATS[r.cat]}</dd><dt>Habilidade</dt><dd>${h(r.ability)}</dd><dt>Quando age</dt><dd>${{ noite: "À noite", dia: "Durante o dia", passivo: "Passivo, sem ação própria" }[r.when]}</dd><dt>Objetivo</dt><dd>${h(r.goal)}</dd><dt>Condição de vitória</dt><dd>${h(r.win)}</dd>${r.rules.length || r.max === 1 ? `<dt>Regras específicas</dt><dd>${[...r.rules, ...r.max === 1 ? ["No máximo um por partida."] : []].map(h).join(" ")}</dd>` : ""}<dt>Aura</dt><dd>${r.aura}</dd><dt>Origem da regra</dt><dd>${REFS[r.ref][0]}. ${REFS[r.ref][1]}</dd></dl>`, (r.ref === "custom" ? hold("delrole", "Excluir personagem", "dan", id) : "") + btn("close", "Fechar", "pri")];
+      return [`<div class="hero">${pt(id)}<div><h2>${h(r.name)}</h2>${teamTag(id)}</div></div><p style="font-size:20px">${h(r.short)}</p><p class="mut">${h(r.desc)}</p><details><summary>Regras completas</summary><dl><dt>Categoria</dt><dd>${CATS[r.cat]}</dd><dt>Habilidade</dt><dd>${h(r.ability)}</dd><dt>Quando age</dt><dd>${{ noite: "À noite", dia: "Durante o dia", passivo: "Passivo, sem ação própria" }[r.when]}</dd><dt>Objetivo</dt><dd>${h(r.goal)}</dd><dt>Condição de vitória</dt><dd>${h(r.win)}</dd>${r.rules.length || r.max === 1 ? `<dt>Regras específicas</dt><dd>${[...r.rules, ...r.max === 1 ? ["No máximo um por partida."] : []].map(h).join(" ")}</dd>` : ""}<dt>Aura</dt><dd>${r.aura}</dd><dt>Origem da regra</dt><dd>${REFS[r.ref][0]}. ${REFS[r.ref][1]}</dd></dl></details>`, (r.ref === "custom" ? btn("delrole", "Excluir personagem", "dan", id) : "") + btn("close", "Fechar", "pri")];
     },
-    menu: () => ['<h2 style="margin-top:0">Partida</h2><p class="mut">A partida fica salva neste iPhone. Você pode sair e continuar depois.</p>', btn("close", "Voltar ao jogo", "pri") + btn("quit", "Sair e continuar depois") + hold("rematch", "Reiniciar com novo sorteio", "") + hold("end", "Encerrar partida", "dan")],
+    menu: () => ['<h2 style="margin-top:0">Partida</h2><p class="mut">A partida fica salva neste iPhone. Você pode sair e continuar depois.</p>', btn("close", "Voltar ao jogo", "pri") + btn("quit", "Sair e continuar depois") + btn("rematch", "Reiniciar com novo sorteio", "") + btn("end", "Encerrar partida", "dan")],
     savecfg: () => [`<h2 style="margin-top:0">Salvar configuração</h2><form data-f="savecfg"><input type="text" id="cfgname" maxlength="20" placeholder="Nome, como Sexta na casa da Bia" aria-label="Nome da configuração"></form>${S2.saved.length ? "<h2>Salvas</h2>" + S2.saved.map((s, i) => `<div class="row"><b class="g">${h(s.name)}</b>${ib("delcfg", "x", "Excluir " + s.name, i)}</div>`).join("") : ""}`, btn("savecfg", "Salvar", "pri") + btn("close", "Fechar", "gho")],
     custom: () => [`<h2 style="margin-top:0">Criar personagem</h2><p class="mut">Escolha uma habilidade e dê a ela um nome seu. O equilíbrio e as regras seguem o personagem de origem.</p><form data-f="custom" style="display:grid;gap:10px"><input type="text" id="cn" maxlength="22" placeholder="Nome do personagem" aria-label="Nome" value="${h(U.form.cn || "")}"><input type="text" id="cd" maxlength="90" placeholder="Uma frase sobre ele" aria-label="Descrição" value="${h(U.form.cd || "")}"><select id="cb" aria-label="Habilidade de origem">${ROLES.map((r) => `<option value="${r.id}" ${U.form.cb === r.id ? "selected" : ""}>Habilidade: ${r.name}</option>`).join("")}</select></form><p style="margin-top:12px">${h(role(U.form.cb || "aldeao").ability)}</p>${U.err ? `<p class="msg bad">${h(U.err)}</p>` : ""}`, btn("mkrole", "Criar", "pri") + btn("close", "Cancelar", "gho")]
   };
   var lastKey = "";
+  var shownAt = 0;
   function render() {
     const key = [U.scr, S2.g?.phase, S2.g?.turn, S2.g?.ti, U.stage, U.priv, !!U.fb].join(), same = key === lastKey, y = same ? app.querySelector(".body")?.scrollTop : 0, sy = app.querySelector(".sheet .body")?.scrollTop, cx = same ? app.querySelector(".chips")?.scrollLeft : 0;
     let html = V[U.scr]();
@@ -1382,15 +1407,13 @@ ${Object.entries(CATS).map(([c, t]) => {
       });
     }
     if (sheetSame && sy) app.querySelector(".sheet .body").scrollTop = sy;
+    if (!same) shownAt = performance.now();
     lastKey = key;
   }
   var go = (s) => {
     cover();
     Object.assign(U, { scr: s, sheet: null, edit: null, priv: null });
     render();
-  };
-  var stageAfterTake = (p2, day) => {
-    U.stage = needPin(p2, day) ? "pin" : "in";
   };
   var timer = (n) => {
     U.left = n;
@@ -1416,40 +1439,11 @@ ${Object.entries(CATS).map(([c, t]) => {
     render();
   };
   function nightStep() {
-    const g = S2.g, st = g.steps[g.turn];
     Object.assign(U, { fb: null, q: null, news: null });
     cover();
-    g.ti = 0;
+    S2.g.ti = 0;
     save();
     render();
-    if (!st) {
-      speak("A noite acabou. Todos podem abrir os olhos.");
-      return;
-    }
-    if (st.seat) return;
-    speak(`${st.name}, ${st.plural ? "acordem" : "acorde"}.`);
-    tone(330, 0.8, 0.08);
-    if (st.ghost) later(() => {
-      if (S2.g === g && g.steps[g.turn] === st) sleep();
-    }, 7e3 + Math.random() * 7e3);
-  }
-  function sleep() {
-    const g = S2.g, st = g.steps[g.turn];
-    cover();
-    U.fb = U.q = U.news = null;
-    if (st.seat) {
-      g.turn++;
-      return nightStep();
-    }
-    U.stage = "sleep";
-    render();
-    speak(`${st.name}, ${st.plural ? "voltem" : "volte"} a dormir.`);
-    later(() => {
-      if (S2.g === g && g.phase === "noite" && U.stage === "sleep") {
-        g.turn++;
-        nightStep();
-      }
-    }, 5e3);
   }
   function nextTask() {
     const g = S2.g, st = g.steps[g.turn];
@@ -1459,8 +1453,10 @@ ${Object.entries(CATS).map(([c, t]) => {
     U.mode = null;
     g.ti = (g.ti || 0) + 1;
     save();
-    if (g.ti >= st.tasks.length) sleep();
-    else render();
+    if (g.ti >= st.tasks.length) {
+      g.turn++;
+      nightStep();
+    } else render();
   }
   function toDay() {
     const g = S2.g;
@@ -1493,7 +1489,6 @@ ${Object.entries(CATS).map(([c, t]) => {
     cover();
     save();
     dusk();
-    speak("A cidade dorme. Fechem os olhos.");
     render();
   }
   function openVoter() {
@@ -1516,31 +1511,6 @@ ${Object.entries(CATS).map(([c, t]) => {
     cover();
     save();
     bell();
-    render();
-  }
-  function pinDone() {
-    const g = S2.g;
-    let ps;
-    if (g.phase === "distribuicao") {
-      g.players[g.turn].pin = U.pin;
-      U.pin = "";
-      U.stage = "down";
-      save();
-      return render();
-    }
-    if (U.priv != null) ps = [P2(g, U.priv)];
-    else if (g.phase === "noite") ps = g.steps[g.turn].who.map((i) => P2(g, i));
-    else if (g.phase === "ronda") ps = [alive(g)[g.turn]];
-    else ps = [voters(g)[g.turn]];
-    if (ps.some((p2) => p2.pin === U.pin)) {
-      U.pin = "";
-      U.err = "";
-      U.stage = "in";
-      if (g.phase === "votacao") timer(g.settings.tempoVoto);
-    } else {
-      U.pin = "";
-      U.err = "Código errado. Tente de novo.";
-    }
     render();
   }
   var cfg = (id) => S2.config[id] ||= blank();
@@ -1697,18 +1667,8 @@ ${Object.entries(CATS).map(([c, t]) => {
     },
     took: () => {
       const g = S2.g;
-      clearTimeout(g.steps?.[g.turn]?.ghost && g.phase === "noite" ? void 0 : auto);
-      if (g.phase === "distribuicao") U.stage = g.settings.codigo === "nunca" || g.players[g.turn].pin ? "down" : "pin";
-      else if (U.priv != null) stageAfterTake(P2(g, U.priv), true);
-      else if (g.phase === "noite") {
-        const st = g.steps[g.turn];
-        if (st.ghost) return;
-        stageAfterTake(P2(g, st.who[0]));
-      } else if (g.phase === "ronda") stageAfterTake(alive(g)[g.turn]);
-      else {
-        stageAfterTake(voters(g)[g.turn]);
-        if (U.stage === "in") timer(g.settings.tempoVoto);
-      }
+      U.stage = g.phase === "distribuicao" ? "down" : "in";
+      if (g.phase === "votacao" && U.priv == null) timer(g.settings.tempoVoto);
       render();
     },
     see: () => {
@@ -1722,13 +1682,6 @@ ${Object.entries(CATS).map(([c, t]) => {
       save();
       render();
     },
-    key: (v) => {
-      U.err = "";
-      if (v === "⌫") U.pin = U.pin.slice(0, -1);
-      else if (U.pin.length < 4) U.pin += v;
-      if (U.pin.length === 4) return pinDone();
-      render();
-    },
     // noite
     night: () => {
       startNight(S2.g);
@@ -1737,7 +1690,6 @@ ${Object.entries(CATS).map(([c, t]) => {
       cover();
       save();
       dusk();
-      speak("A cidade dorme. Fechem os olhos.");
       render();
     },
     nightgo: () => {
@@ -1770,7 +1722,6 @@ ${Object.entries(CATS).map(([c, t]) => {
       cover();
       save();
       bell();
-      speak("A cidade acorda.");
       render();
     },
     evs: () => {
@@ -1888,7 +1839,6 @@ ${Object.entries(CATS).map(([c, t]) => {
       else toNight();
     },
     rematch: () => {
-      clearTimeout(auto);
       const names = S2.g.players.map((p2) => p2.name);
       if (!S2.players.length) S2.players = names;
       U.sheet = null;
@@ -1897,19 +1847,17 @@ ${Object.entries(CATS).map(([c, t]) => {
       save();
     },
     end: () => {
-      clearTimeout(auto);
       S2.g = null;
       save();
       go("home");
     },
     quit: () => {
-      clearTimeout(auto);
       if (S2.g?.over) S2.g = null;
       save();
       go("home");
     }
   };
-  for (const k of ["noite", "revelar", "empate", "codigo"]) A["set:" + k] = (v) => {
+  for (const k of ["revelar", "empate"]) A["set:" + k] = (v) => {
     S2.settings[k] = v;
     save();
     render();
@@ -1964,25 +1912,9 @@ ${Object.entries(CATS).map(([c, t]) => {
   };
   app.addEventListener("click", (e) => {
     const b = e.target.closest("[data-a]");
-    if (!b || b.disabled) return;
-    if ("hold" in b.dataset && e.detail !== 0) return;
+    if (!b || b.disabled || e.detail > 1 && performance.now() - shownAt < 450) return;
     A[b.dataset.a](b.dataset.v);
   });
-  var hT;
-  var hEnd = () => {
-    clearTimeout(hT);
-    app.querySelector(".b.on")?.classList.remove("on");
-  };
-  app.addEventListener("pointerdown", (e) => {
-    const b = e.target.closest("[data-hold]");
-    if (!b || b.disabled) return;
-    b.classList.add("on");
-    clearTimeout(hT);
-    hT = setTimeout(() => {
-      if (b.isConnected) A[b.dataset.a](b.dataset.v);
-    }, 700);
-  });
-  for (const t of ["pointerup", "pointercancel"]) addEventListener(t, hEnd);
   addEventListener("contextmenu", (e) => e.preventDefault());
   app.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1996,10 +1928,8 @@ ${Object.entries(CATS).map(([c, t]) => {
   });
   var hideSecret = () => {
     if (U.scr !== "game" || !S2.g || S2.g.phase === "fim") return;
-    hEnd();
-    if (!["", "sleep", "ev"].includes(U.stage)) {
-      if (U.stage === "pin") U.pin = "";
-      const st = S2.g.phase === "distribuicao" && U.stage !== "pin" ? "down" : "";
+    if (!["", "ev"].includes(U.stage)) {
+      const st = S2.g.phase === "distribuicao" ? "down" : "";
       cover();
       U.stage = st;
       render();
